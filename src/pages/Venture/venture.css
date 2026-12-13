@@ -1,0 +1,574 @@
+/* Ventures Page Styles */
+.ventures-hero {
+  background-color: var(--bg-obsidian);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 64px 0 48px;
+}
+
+.ventures-hero__intro {
+  max-width: 672px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.ventures-hero__title {
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.13;
+  letter-spacing: -0.5px;
+}
+
+.ventures-hero__lead {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  color: var(--slate);
+}
+
+.ventures-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ventures-index__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 16px 48px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-navy);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ventures-index__tab:hover {
+  border-color: var(--gold);
+}
+
+.ventures-index__tab--active {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg-obsidian);
+}
+
+/* Individual Venture Sections */
+.venture-section {
+  background-color: var(--bg-obsidian);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 80px 0;
+  scroll-margin-top: calc(var(--header-height-desktop) + 16px);
+}
+
+.venture-section--alt {
+  background-color: var(--bg-navy);
+}
+
+.venture-section__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.venture-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.venture-section__header-copy {
+  max-width: 768px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.venture-section__title {
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.13;
+  letter-spacing: -0.5px;
+}
+
+.venture-section__desc {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  color: var(--slate);
+}
+
+.venture-panorama {
+  aspect-ratio: 26 / 10;
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Highlights for Luxettipet & Mandamarri */
+.venture-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.venture-highlight-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.venture-highlight-card__label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.venture-highlight-card__value {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--white);
+}
+
+.venture-features-box {
+  background-color: var(--bg-navy-50);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.venture-features-box__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--white);
+}
+
+.venture-features-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+.venture-features-list__item {
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+  color: var(--white);
+}
+
+/* Bhimaram Flagship Breakdown & Amenities */
+.bhimaram-breakdown {
+  background-color: var(--bg-navy-50);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.bhimaram-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.bhimaram-stat-card {
+  background-color: var(--bg-navy);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bhimaram-stat-card__value {
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.5px;
+  color: var(--gold-light);
+}
+
+.bhimaram-stat-card__label {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+  color: var(--white);
+}
+
+.bhimaram-amenities {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bhimaram-amenities__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  color: var(--white);
+}
+
+.bhimaram-amenities__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 32px;
+}
+
+.bhimaram-amenity {
+  border-left: 2px solid var(--gold);
+  padding: 4px 0 4px 18px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 28px;
+  color: var(--white);
+}
+
+/* Site & Infrastructure Views Gallery */
+.site-views {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.site-views__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  color: var(--white);
+}
+
+.site-views__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.site-views__primary {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-views__primary-frame {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 100%;
+  min-height: 420px;
+}
+
+.site-views__secondary-col {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.site-views__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.site-views__secondary-frame {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.site-views__caption {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.8px;
+  color: var(--slate);
+}
+
+/* Master Plan Card */
+.master-plan-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-gold-25);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.master-plan-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.master-plan-card__title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  color: var(--white);
+}
+
+.master-plan-card__subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+  color: var(--slate);
+}
+
+.master-plan-enlarge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 24px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-gold-40);
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: var(--white);
+}
+
+.master-plan-enlarge-btn:hover {
+  border-color: var(--gold);
+}
+
+.master-plan-canvas {
+  background-color: var(--bg-elevated);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 96px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.master-plan-canvas__icon {
+  font-size: 44px;
+  color: var(--slate);
+}
+
+.master-plan-canvas__title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--white);
+}
+
+.master-plan-canvas__desc {
+  max-width: 448px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+  color: var(--slate);
+}
+
+.master-plan-card__footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.master-plan-card__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 26px;
+  color: var(--slate);
+}
+
+/* Enlarged Modal */
+.layout-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(3, 10, 19, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.layout-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-gold-25);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.layout-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.layout-modal__close {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+  color: var(--white);
+}
+
+.layout-modal__close:hover {
+  border-color: var(--gold);
+}
+
+.layout-modal__canvas {
+  background-color: var(--white);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 48px 24px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.layout-modal__canvas-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--bg-obsidian);
+}
+
+.layout-modal__canvas-desc {
+  font-size: 15px;
+  color: var(--slate-dark);
+  max-width: 360px;
+}
+
+.layout-modal__allocation {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.8px;
+}
+
+.layout-modal__allocation-title {
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.layout-modal__allocation-text {
+  color: var(--slate);
+}
+
+@media (max-width: 960px) {
+  .venture-highlights-grid,
+  .bhimaram-stats,
+  .bhimaram-amenities__grid,
+  .venture-features-list {
+    grid-template-columns: 1fr;
+  }
+
+  .site-views__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-views__primary,
+  .site-views__secondary-col {
+    grid-column: auto;
+  }
+
+  .site-views__primary-frame {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ventures-hero {
+    padding: 48px 0 36px;
+  }
+
+  .venture-section {
+    padding: 56px 0;
+    scroll-margin-top: calc(var(--header-height-mobile) + 16px);
+  }
+
+  .ventures-index__tab {
+    flex: 1 1 auto;
+    padding: 12px 24px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .venture-panorama {
+    aspect-ratio: 16 / 9;
+  }
+
+  .master-plan-card,
+  .bhimaram-breakdown,
+  .venture-features-box {
+    padding: 20px;
+  }
+
+  .master-plan-canvas {
+    padding: 48px 20px;
+  }
+}

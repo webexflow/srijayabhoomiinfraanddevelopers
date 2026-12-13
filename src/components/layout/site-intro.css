@@ -1,0 +1,52 @@
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, var(--bg-card), var(--bg-obsidian) 72%);
+  pointer-events: none;
+  animation: site-intro-exit 1.25s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.site-intro__logo {
+  display: block;
+  width: min(70vw, 320px);
+  height: auto;
+  animation: site-intro-logo 700ms ease-out both;
+}
+
+@keyframes site-intro-logo {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0);
+  }
+}
+
+@keyframes site-intro-exit {
+  0%, 66% {
+    clip-path: inset(0);
+  }
+
+  100% {
+    clip-path: inset(0 0 100%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-intro {
+    display: none;
+  }
+}
+
+#root:focus-within .site-intro {
+  display: none;
+}
