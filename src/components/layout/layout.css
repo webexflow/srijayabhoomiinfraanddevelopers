@@ -330,3 +330,26 @@
     align-items: flex-start;
   }
 }
+
+.primary-nav__link {
+  position: relative;
+}
+
+.primary-nav__link--active {
+  border-bottom-color: transparent;
+}
+
+.primary-nav__link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms ease-out;
+}
+
+.primary-nav__link:is(:hover, :focus-visible, .primary-nav__link--active)::after {
+  transform: scaleX(1);
+}

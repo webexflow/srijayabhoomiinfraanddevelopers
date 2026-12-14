@@ -3,29 +3,30 @@ import { useSearchParams } from 'react-router-dom';
 import chevronDown from '../../assets/brand/chevron-down.svg';
 import { getVentureBySlug, ventures } from '../Venture/ventures';
 
-const DEFAULT_VENTURE_SLUG = ventures[0].slug;
+const SITE_VISIT = 'site-visit';
+const enquiryReasons = [
+  { value: SITE_VISIT, label: 'Book a site visit' },
+  { value: 'pricing', label: 'Get pricing and availability' },
+  { value: 'layout-plan', label: 'Request the layout plan' },
+  { value: 'general', label: 'General enquiry' },
+];
 
 export default function EnquiryForm() {
   const [searchParams] = useSearchParams();
   const queryVenture = searchParams.get('venture');
-  const matchedVenture = getVentureBySlug(queryVenture);
 
   const [fullName, setFullName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
   const [selectedVenture, setSelectedVenture] = useState(
-    matchedVenture ? matchedVenture.slug : DEFAULT_VENTURE_SLUG
+    getVentureBySlug(queryVenture)?.slug ?? 'unsure'
   );
+  const [enquiryReason, setEnquiryReason] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState({});
   const [unavailableNotice, setUnavailableNotice] = useState('');
 
   useEffect(() => {
-    const updatedMatch = getVentureBySlug(queryVenture);
-    if (updatedMatch) {
-      setSelectedVenture(updatedMatch.slug);
-    } else {
-      setSelectedVenture(DEFAULT_VENTURE_SLUG);
-    }
+    setSelectedVenture(getVentureBySlug(queryVenture)?.slug ?? 'unsure');
   }, [queryVenture]);
 
   function validate() {
@@ -39,8 +40,8 @@ export default function EnquiryForm() {
       nextErrors.mobileNumber = 'Please enter a valid 10-digit mobile number.';
     }
 
-    if (!getVentureBySlug(selectedVenture)) {
-      nextErrors.selectedVenture = 'Please select a venture.';
+    if (!enquiryReason) {
+      nextErrors.enquiryReason = 'Please select how we can help.';
     }
 
     return nextErrors;
@@ -59,7 +60,7 @@ export default function EnquiryForm() {
         ? 'enquiry-full-name'
         : validationErrors.mobileNumber
           ? 'enquiry-mobile-number'
-          : 'enquiry-venture';
+          : 'enquiry-reason';
       document.getElementById(firstInvalidId)?.focus();
       return;
     }
@@ -156,9 +157,9 @@ export default function EnquiryForm() {
             name="venture"
             value={selectedVenture}
             onChange={(e) => setSelectedVenture(e.target.value)}
-            aria-invalid={Boolean(errors.selectedVenture)}
             className="form-field__control form-field__select"
           >
+            <option value="unsure">Not sure yet</option>
             {ventures.map((venture) => (
               <option key={venture.slug} value={venture.slug}>
                 {venture.name}
@@ -176,14 +177,64 @@ export default function EnquiryForm() {
       </div>
 
       <div className="form-field">
+        <label htmlFor="enquiry-reason" className="form-field__label">
+          How can we help?
+        </label>
+        <div className="form-field__select-wrap">
+          <select
+            id="enquiry-reason"
+            name="enquiryReason"
+            value={enquiryReason}
+            required
+            onChange={(event) => {
+              setEnquiryReason(event.target.value);
+              if (errors.enquiryReason) {
+                setErrors((prev) => ({ ...prev, enquiryReason: undefined }));
+              }
+            }}
+            aria-invalid={Boolean(errors.enquiryReason)}
+            aria-describedby={errors.enquiryReason ? 'enquiry-reason-error' : undefined}
+            className={`form-field__control form-field__select${
+              errors.enquiryReason ? ' form-field__control--error' : ''
+            }`}
+          >
+            <option value="" disabled>Select a reason</option>
+            {enquiryReasons.map(({ value, label }) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+          <img src={chevronDown} alt="" width={24} height={24} className="form-field__select-icon" />
+        </div>
+        {errors.enquiryReason && (
+          <p id="enquiry-reason-error" role="alert" className="form-field__error">
+            {errors.enquiryReason}
+          </p>
+        )}
+      </div>
+
+      {enquiryReason === SITE_VISIT && (
+        <div className="form-field">
+          <label htmlFor="enquiry-visit-date" className="form-field__label">
+            Preferred Visit Date (optional)
+          </label>
+          <input
+            id="enquiry-visit-date"
+            name="preferredVisitDate"
+            type="date"
+            className="form-field__control"
+          />
+        </div>
+      )}
+
+      <div className="form-field">
         <label htmlFor="enquiry-message" className="form-field__label">
-          Message (optional)
+          Additional Notes (optional)
         </label>
         <textarea
           id="enquiry-message"
           name="message"
           rows={4}
-          placeholder="Preferred visit date or questions about a venture"
+          placeholder="Plot size, preferred facing, or other questions"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className="form-field__control form-field__textarea"

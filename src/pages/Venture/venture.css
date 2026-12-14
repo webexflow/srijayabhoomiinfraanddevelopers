@@ -572,3 +572,81 @@
     padding: 48px 20px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .venture-section__header {
+    animation: venture-heading-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .venture-panorama {
+    animation: venture-image-in 740ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  }
+
+  .venture-section__header:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes venture-heading-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes venture-image-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 18%);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+.ventures-index {
+  position: relative;
+}
+
+.ventures-index__tab--active {
+  background-color: var(--bg-navy);
+  color: var(--gold-light);
+}
+
+.ventures-index__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--indicator-width, 0px);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-light);
+  pointer-events: none;
+  transform: translate(var(--indicator-x, 0px), var(--indicator-y, 0px)) scaleX(0.65);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (view-transition-name: venture-details) {
+  .venture-section {
+    view-transition-name: venture-details;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  ::view-transition-group(venture-details),
+  ::view-transition-old(venture-details),
+  ::view-transition-new(venture-details) {
+    animation-duration: 480ms;
+    animation-timing-function: ease-in-out;
+  }
+
+  :active-view-transition .venture-section__header,
+  :active-view-transition .venture-panorama {
+    animation: none;
+  }
+}
