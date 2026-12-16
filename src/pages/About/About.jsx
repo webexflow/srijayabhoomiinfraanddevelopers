@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
-import teamImage from '../../assets/images/placeholders/team.jpg';
+import sitePlanningImage from '../../assets/images/placeholders/site-planning-landscape.jpg';
+import officeSign from '../../assets/images/office/reception-sign.jpg';
+import officeInterior from '../../assets/images/office/sales-office-interior.jpg';
+import { siteConfig } from '../../config/site';
 import './about.css';
 
 const buyerSteps = [
   {
     title: 'Explore a Venture',
     description:
-      'Compare Luxettipet, Mandamarri, and Bhimaram to understand location access and plot options.',
+      'Compare Suvignya Enclave, Maruthi Township, and Vihanga (Bhimaram) to understand location access and plot options.',
   },
   {
     title: 'Review the Layout',
@@ -16,7 +19,7 @@ const buyerSteps = [
   {
     title: 'Arrange a Site Visit',
     description:
-      'Walk the ground with our sales team to verify plot boundaries and surrounding infrastructure.',
+      'Contact our sales team to ask about visiting a venture.',
   },
 ];
 
@@ -31,8 +34,8 @@ export default function About() {
               Land development built around site clarity across Mancherial.
             </h1>
             <p className="about-hero__lead">
-              Developing residential open plots in Luxettipet, Mandamarri, and a
-              24-acre plotted community in Bhimaram.
+              Developing residential open plots in Suvignya Enclave, Maruthi Township, and a
+              24-acre Vihanga (Bhimaram) plotted community.
             </p>
           </div>
 
@@ -40,8 +43,8 @@ export default function About() {
             <div className="about-hero__media">
               <img
                 className="site-photo"
-                src={teamImage}
-                alt={'Illustration of civil engineers reviewing a site plan'}
+                src={sitePlanningImage}
+                alt="Illustrative landscape of plotted land with a survey tripod and rocky hills"
                 loading="lazy"
                 decoding="async"
               />
@@ -63,12 +66,10 @@ export default function About() {
             <div className="about-story__body-col">
               <p className="about-story__p">
                 Sri Jayabhoomi Infra Developers focuses on plotted residential
-                layouts across Luxettipet, Mandamarri, and Bhimaram. Every site
-                is prepared so prospective buyers can walk the ground, review
-                road access, and inspect the layout plan before committing.
+                layouts across Suvignya Enclave, Maruthi Township, and Vihanga (Bhimaram). The venture pages show the available layout plans and project details.
               </p>
               <p className="about-story__p">
-                In Bhimaram, our 24-acre development allocates 16 acres for open
+                Our 24-acre Vihanga (Bhimaram) development allocates 16 acres for open
                 plots alongside 4 acres for a planned resort and 4 acres for
                 planned cottages on 250 sq yd plots.
               </p>
@@ -94,6 +95,27 @@ export default function About() {
                 <p className="about-process__desc">{step.description}</p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-office" aria-labelledby="about-office-heading">
+        <div className="container">
+          <div className="about-office__header">
+            <div>
+              <h2 id="about-office-heading" className="heading-display about-office__title">Our Office</h2>
+              <address>{siteConfig.contact.addressDisplay}</address>
+            </div>
+            <Link to="/contact" className="btn btn--outline-gold">Office Details</Link>
+          </div>
+
+          <div className="about-office__gallery">
+            <div className="about-office__photo">
+              <img className="site-photo" src={officeSign} alt="Sri Jaya Bhoomi sign on the marble reception wall" loading="lazy" decoding="async" />
+            </div>
+            <div className="about-office__photo">
+              <img className="site-photo" src={officeInterior} alt="Wood-paneled sales office with visitor seating and workstations" loading="lazy" decoding="async" />
+            </div>
           </div>
         </div>
       </section>

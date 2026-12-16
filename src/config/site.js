@@ -1,3 +1,5 @@
+const officeMobile = '7671044648';
+
 export const siteConfig = {
   brand: {
     name: 'Sri Jayabhoomi',
@@ -18,10 +20,10 @@ export const siteConfig = {
     to: '/contact',
   },
   contact: {
-    phoneDisplay: '[Sales phone to be provided]',
-    phoneHref: null,
-    whatsappDisplay: '[WhatsApp number to be provided]',
-    whatsappHref: null,
+    phoneDisplay: '+91 ' + officeMobile,
+    phoneHref: 'tel:+91' + officeMobile,
+    whatsappDisplay: '+91 ' + officeMobile,
+    whatsappHref: 'https://wa.me/91' + officeMobile,
     emailDisplay: 'srijayabhoomiinfradevelopers@gmail.com',
     emailHref: 'mailto:srijayabhoomiinfradevelopers@gmail.com',
     addressDisplay: '2nd floor, Mall of Mancherial (MOM) Complex, Mancherial - Luxettipet Highway',
@@ -31,12 +33,12 @@ export const siteConfig = {
   socialLinks: [
     {
       label: 'Instagram',
-      href: 'https://www.instagram.com/srijayabhoomi_infradevelopers?jplx=MWwwM28xbHo2ejlhYg==',
+      href: 'https://www.instagram.com/srijayabhoomiinfradevelopers?avpt=MTNhZ2N1Z3p5ZTlkcQ==',
       ariaLabel: 'Sri Jayabhoomi Instagram',
     },
     {
       label: 'Facebook',
-      href: 'https://www.facebook.com/share/1DJA5N9Vew/',
+      href: 'https://www.facebook.com/profile.php?id=61586546498001',
       ariaLabel: 'Sri Jayabhoomi Facebook',
     },
   ],

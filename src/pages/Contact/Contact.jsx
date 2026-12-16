@@ -27,7 +27,7 @@ export default function Contact() {
                   Speak to Our Team
                 </h1>
                 <p className="contact-info-col__lead">
-                  Ask about Luxettipet, Mandamarri, or Bhimaram, or arrange a
+                  Ask about Suvignya Enclave, Maruthi Township, or Vihanga (Bhimaram), or arrange a
                   guided site visit.
                 </p>
               </div>
@@ -158,6 +158,15 @@ export default function Contact() {
             <div className="directions-grid">
               {ventures.map((venture) => (
                 <article key={venture.slug} className="direction-card">
+                  {venture.logo && (
+                    <img
+                      className="direction-card__watermark"
+                      src={venture.logo}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                   <div>
                     <h3 className="direction-card__title">{venture.name}</h3>
                     <p className="direction-card__note">

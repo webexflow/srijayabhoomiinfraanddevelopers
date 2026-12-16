@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import arrowGold from '../../../assets/brand/arrow-gold.svg';
 import { ventures } from '../../Venture/ventures';
 
+const showcaseVentures = [...ventures.filter((venture) => venture.isFlagship),
+  ...ventures.filter((venture) => !venture.isFlagship)];
+
 export default function VenturesShowcaseSection() {
   return (
     <section
@@ -24,15 +27,18 @@ export default function VenturesShowcaseSection() {
           </Link>
         </div>
 
-        <p className="site-photo-note">Illustrative venture images</p>
+        <p className="site-photo-note">Venture imagery and layout documents</p>
         <div className="home-ventures__grid">
-          {ventures.map((venture) => (
-            <article key={venture.slug} className="venture-card">
+          {showcaseVentures.map((venture) => (
+            <article
+              key={venture.slug}
+              className={'venture-card' + (venture.isFlagship ? ' venture-card--featured' : '')}
+            >
               <div className="venture-card__media">
                 <img
-                  className="site-photo"
-                  src={venture.image}
-                  alt={'Illustrative view: ' + venture.imageAlt}
+                  className={venture.image ? 'site-photo' : 'site-photo venture-card__plan'}
+                  src={venture.image ?? venture.masterPlan.image}
+                  alt={venture.image ? 'Illustrative view: ' + venture.imageAlt : venture.masterPlan.title}
                   loading="lazy"
                   decoding="async"
                 />

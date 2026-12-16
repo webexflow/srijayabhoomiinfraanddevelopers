@@ -1,22 +1,25 @@
 import { useState } from 'react';
 import arrowDark from '../../../assets/brand/arrow-dark.svg';
 import { ventures } from '../../Venture/ventures';
+import { normalizeOfficeEnquiryMobile, sendEnquiryToGoogle, SITE_VISIT } from '../../../config/enquiryForm';
 
 export default function EnquirySplitSection() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [venture, setVenture] = useState(ventures[0].slug);
+  const [venture, setVenture] = useState('unsure');
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const [submissionNotice, setSubmissionNotice] = useState('');
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (submitting) return;
     const nextErrors = {};
     if (!fullName.trim()) {
       nextErrors.fullName = 'Please enter your full name.';
     }
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length < 10) {
+    const digits = normalizeOfficeEnquiryMobile(phone);
+    if (digits.length !== 10) {
       nextErrors.phone = 'Please enter a valid 10-digit phone number.';
     }
 
@@ -26,10 +29,16 @@ export default function EnquirySplitSection() {
       return;
     }
 
-    // Online submission is deferred until Google Forms integration is supplied.
-    setSubmissionNotice(
-      'Online enquiries are not available yet. Please check back soon or reach out via our Sales Office details on the Contact page.'
-    );
+    setSubmitting(true);
+    setSubmissionNotice('');
+    try {
+      await sendEnquiryToGoogle({ name: fullName, mobile: phone, venture, reason: SITE_VISIT });
+      setSubmissionNotice('Your enquiry has been submitted.');
+    } catch {
+      setSubmissionNotice('We couldn’t confirm your submission. Please call or WhatsApp the sales office.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -116,6 +125,7 @@ export default function EnquirySplitSection() {
                   onChange={(e) => setVenture(e.target.value)}
                   className="quick-field__control"
                 >
+                  <option value="unsure">Not sure yet</option>
                   {ventures.map((item) => (
                     <option key={item.slug} value={item.slug}>
                       {item.shortLabel}
@@ -130,8 +140,8 @@ export default function EnquirySplitSection() {
                 </div>
               )}
 
-              <button type="submit" className="btn btn--primary" style={{ width: '100%' }}>
-                <span>REQUEST A CALL BACK</span>
+              <button type="submit" disabled={submitting} className="btn btn--primary" style={{ width: '100%' }}>
+                <span>{submitting ? 'Sending…' : 'REQUEST A CALL BACK'}</span>
                 <img src={arrowDark} alt="" width={18} height={26} />
               </button>
             </form>

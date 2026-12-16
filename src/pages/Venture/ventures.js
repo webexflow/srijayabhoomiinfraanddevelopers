@@ -1,69 +1,83 @@
-import luxettipetImage from '../../assets/images/placeholders/luxettipet.jpg';
-import mandamarriImage from '../../assets/images/placeholders/mandamarri.jpg';
-import bhimaramImage from '../../assets/images/placeholders/bhimaram.jpg';
-import roadImage from '../../assets/images/placeholders/road.jpg';
+import suvignyaLogo from '../../assets/brand/ventures/suvignya-enclave.png';
+import maruthiLogo from '../../assets/brand/ventures/maruthi-township.png';
+import vihangaLogo from '../../assets/brand/ventures/vihanga.png';
+import suvignyaPlan from '../../assets/images/venture-layouts/suvignya-vihanga-style-plan.png';
+import suvignyaSourcePlan from '../../assets/images/venture-layouts/suvignya-document-plan.jpg';
+import maruthiPlan from '../../assets/images/venture-layouts/maruthi-vihanga-style-plan.png';
+import bhimaramImage from '../../assets/images/bhimaram/main-gate.jpg';
+import layoutPreview from '../../assets/images/bhimaram/layout-preview.jpg';
+import layoutPdf from '../../assets/images/bhimaram/Vihanga_Layout.pdf';
+import brochureLocationMap from '../../assets/images/bhimaram/location-map.jpg';
 
 export const ventures = [
   {
     slug: 'luxettipet',
-    name: 'Luxettipet',
-    cardTitle: 'Luxettipet',
-    shortLabel: 'Luxettipet — Open Plots',
-    eyebrow: 'LUXETTIPET CORRIDOR',
-    cardBadge: 'LUXETTIPET CORRIDOR',
-    cardDescription:
-      'Residential open plots with paved road entry and clear site boundaries in the Luxettipet corridor.',
-    heroDescription:
-      'Residential open plots with paved road entry, surveyed plot boundaries, and direct site access along the Luxettipet corridor.',
+    name: 'Suvignya Enclave',
+    logo: suvignyaLogo,
+    cardTitle: 'Suvignya Enclave',
+    shortLabel: 'Suvignya Enclave — 63 plots',
+    eyebrow: 'POTHEPALLE · LUXETTIPET MANDAL',
+    cardBadge: 'DRAFT TECHNICAL LAYOUT',
+    cardDescription: '63 plots across 19,455.59 sq yd in the draft technical layout.',
+    heroDescription: 'The draft technical layout covers Pothepalle revenue village, Ankatpally Gram Panchayat, Luxettipet Mandal, Mancherial District.',
     highlights: [
-      { label: 'Development Type', value: 'Residential Open Plots' },
-      { label: 'Site Access', value: 'Paved Road Entry' },
-      { label: 'Demarcation', value: 'Surveyed Plot Boundaries' },
+      { label: 'Plots in draft plan', value: '63' },
+      { label: 'Layout area', value: '19,455.59 sq yd' },
+      { label: 'Draft TLP reference', value: '07/2026/WRO/W' },
     ],
     features: [
-      'Paved internal approach road connecting to the Luxettipet corridor',
-      'Physical survey stones and clearly marked plot boundaries',
-      'Leveled open plot parcels ready for guided on-site inspection',
-      'Layout plan and boundary measurements available for review',
+      'Plotted area: 11,652.96 sq yd. Open space: 1,945.56 sq yd (10%).',
+      'Proposed 33-foot internal roads are shown on the layout.',
+      'Road area: 5,857.07 sq yd (30.10%).',
+      'The draft lists plots 28–38 as mortgage plots. The document requires completion of the stipulated works and conditions before an application for final layout approval.',
     ],
-    directionsNote: 'Site location link to be provided',
+    directionsNote: 'Pothepalle revenue village, Ankatpally Gram Panchayat, Luxettipet Mandal.',
     directionsUrl: null,
-    imageAlt: 'Luxettipet residential open plots entrance and paved internal road',
-    image: luxettipetImage,
+    masterPlan: {
+      title: 'Suvignya Enclave Draft Layout',
+      subtitle: 'Draft Technical Layout Pattern No. 07/2026/WRO/W.',
+      image: suvignyaPlan,
+      sourceImage: suvignyaSourcePlan,
+      enhanced: true,
+    },
   },
   {
     slug: 'mandamarri',
-    name: 'Mandamarri',
-    cardTitle: 'Mandamarri',
-    shortLabel: 'Mandamarri — Open Plots',
-    eyebrow: 'MANDAMARRI CORRIDOR',
-    cardBadge: 'MANDAMARRI CORRIDOR',
-    cardDescription:
-      'Residential open plots positioned along the Mandamarri corridor with internal road infrastructure.',
-    heroDescription:
-      'Residential open plots positioned along the Mandamarri corridor with wide internal road infrastructure and demarcated boundaries.',
+    name: 'Maruthi Township',
+    logo: maruthiLogo,
+    cardTitle: 'Maruthi Township',
+    shortLabel: 'Maruthi Township — 109 plots',
+    eyebrow: 'LAXMIPUR · LUXETTIPET MANDAL',
+    cardBadge: 'FINAL TECHNICAL LAYOUT',
+    cardDescription: '109 residential plots across 36,658.16 sq yd in the final technical layout.',
+    heroDescription: 'The final technical layout covers Survey No. 386/Part, Laxmipur Gram Panchayat, Luxettipet Mandal, Mancherial District.',
     highlights: [
-      { label: 'Development Type', value: 'Residential Open Plots' },
-      { label: 'Infrastructure', value: 'Internal Paved Roads' },
-      { label: 'Verification', value: 'On-Ground Site Tours' },
+      { label: 'Plots in final plan', value: '109' },
+      { label: 'Layout area', value: '36,658.16 sq yd' },
+      { label: 'Final TLP reference', value: '249/2023/W' },
     ],
     features: [
-      'Positioned along the active Mandamarri residential corridor',
-      'Wide internal paved avenue and boundary curbing',
-      'Clear plot demarcation for straightforward in-person inspection',
-      'Direct sales team assistance for layout review and site visits',
+      'Plotted area: 21,262.12 sq yd. Open space reserved for parks: 3,668.72 sq yd (10.43%).',
+      'Proposed 33-foot internal roads are shown on the layout.',
+      'Road area: 11,727.32 sq yd (31.99%).',
+      'The final technical layout permission is subject to the conditions in the DTCP proceedings.',
     ],
-    directionsNote: 'Site location link to be provided',
+    directionsNote: 'Laxmipur Gram Panchayat, Luxettipet Mandal, Mancherial District.',
     directionsUrl: null,
-    imageAlt: 'Mandamarri residential open plots with paved avenue and demarcated boundaries',
-    image: mandamarriImage,
+    masterPlan: {
+      title: 'Maruthi Township Final Layout',
+      subtitle: 'Final Technical Layout Pattern No. 249/2023/W.',
+      image: maruthiPlan,
+      enhanced: true,
+    },
   },
   {
     slug: 'bhimaram',
-    name: 'Bhimaram',
-    cardTitle: 'Bhimaram · 24 acres',
-    shortLabel: 'Bhimaram — 24 acres',
-    eyebrow: 'BHIMARAM · 24-ACRE PLOTTED COMMUNITY',
+    name: 'Vihanga (Bhimaram)',
+    logo: vihangaLogo,
+    cardTitle: 'Vihanga (Bhimaram) · 24 acres',
+    shortLabel: 'Vihanga (Bhimaram) — 24 acres',
+    eyebrow: 'VIHANGA (BHIMARAM) · 24-ACRE PLOTTED COMMUNITY',
     cardBadge: '24 ACRES · 250 SQ YD PLOTS',
     cardDescription:
       'Open plots with a planned resort and planned cottages on 250 sq yd plots.',
@@ -75,51 +89,20 @@ export const ventures = [
       { value: '4 acres', label: 'Planned cottages on 250 sq yd plots' },
       { value: '16 acres', label: 'Open plots' },
     ],
-    resortAmenities: [
-      'Swimming pool',
-      'Rain dance area',
-      'Convention hall',
-      'Party area',
-      'Meditation hall',
-      'Food court',
-    ],
-    siteViews: [
-      {
-        id: 'aerial',
-        alt: 'Aerial view of Mancherial-area plotted land parcels and internal road grid',
-        caption:
-          'Illustrative aerial view of plotted land and an internal road network.',
-        image: bhimaramImage,
-      },
-      {
-        id: 'avenue',
-        alt: 'Paved internal avenue and plot demarcation',
-        caption:
-          'Illustration of an internal road and plot boundaries.',
-        image: roadImage,
-      },
-      {
-        id: 'frontage',
-        alt: 'Site frontage and leveled open plot parcels',
-        caption:
-          'Illustration of open plots along a paved road.',
-        image: luxettipetImage,
-      },
-    ],
     masterPlan: {
-      title: 'Bhimaram Master Plan',
+      title: 'Vihanga (Bhimaram) Master Plan',
       subtitle:
         'Read plot boundaries, road labels, legend, and plot numbers across all 24 acres.',
-      placeholderTitle: 'Approved layout plan to be provided',
-      placeholderDescription:
-        'Supplied Bhimaram master plan with full legend, boundaries, road labels, and plot numbers will render here without cropping.',
-      footerNote: 'Site directions and plan download available when supplied',
+      image: layoutPreview,
+      pdf: layoutPdf,
+      locationImage: brochureLocationMap,
       siteAllocation:
         '16 acres open plots · 4 acres planned resort · 4 acres planned cottages (250 sq yd)',
     },
     directionsNote: 'Site location link to be provided',
     directionsUrl: null,
-    imageAlt: 'Panoramic aerial view of Bhimaram 24-acre development',
+    imageAlt: 'Stone entrance arch and landscaped main gate',
+    imageCaption: 'Main gate illustration from the Vihanga brochure',
     image: bhimaramImage,
   },
 ];

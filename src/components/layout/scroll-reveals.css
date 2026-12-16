@@ -1,9 +1,9 @@
 @media (prefers-reduced-motion: no-preference) {
-  #main-content [data-reveal-pending]:not(:focus-within) {
+  #main-content [data-reveal-pending]:not(.venture-card, :focus-within) {
     opacity: 0;
   }
 
-  #main-content [data-scroll-revealed]:not(:focus-within) {
+  #main-content [data-scroll-revealed]:not(.venture-card, :focus-within) {
     animation: scroll-text-rise 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
@@ -48,7 +48,9 @@
 
   #main-content :is(
     .venture-card__media,
+    .brochure-amenity__image,
     .about-hero__media,
+    .about-office__photo,
     .venture-panorama,
     .site-views__primary-frame,
     .site-views__secondary-frame
@@ -63,14 +65,17 @@
     animation-duration: 780ms;
   }
 
-  #main-content .venture-card .site-photo[data-scroll-revealed] {
-    animation-delay: var(--venture-reveal-delay, 0ms);
+  #main-content .venture-card[data-reveal-pending]:not(:focus-within) :is(.venture-card__media, .venture-card__body) {
+    opacity: 0;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .venture-card:nth-child(2) { --venture-reveal-delay: 105ms; }
-  .venture-card:nth-child(3) { --venture-reveal-delay: 210ms; }
+  #main-content .venture-card[data-scroll-revealed]:not(:focus-within) .venture-card__media {
+    animation: scroll-photo-wipe 920ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #main-content .venture-card[data-scroll-revealed]:not(:focus-within) .venture-card__body {
+    animation: scroll-text-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) 230ms both;
+  }
 }
 
 @keyframes scroll-heading-reveal {

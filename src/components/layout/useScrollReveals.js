@@ -9,8 +9,8 @@ const revealTargets = [
   '.venture-section__desc',
   '.about-hero__lead',
   '.contact-info-col__lead',
-  '.venture-card__desc',
-  '.site-photo',
+  '.venture-card',
+  '.site-photo:not(.venture-card .site-photo)',
 ].join(', ');
 
 export default function useScrollReveals(mainRef) {

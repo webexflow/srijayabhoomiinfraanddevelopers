@@ -3,9 +3,9 @@ import arrowDark from '../../../assets/brand/arrow-dark.svg';
 import { siteConfig } from '../../../config/site';
 
 const heroBadges = [
-  '24 Acres · Bhimaram',
-  '250 Sq Yd Plots',
-  '3 Active Corridors',
+  '24 Acres · Vihanga (Bhimaram)',
+  '250 Sq Yd · Vihanga (Bhimaram)',
+  '3 Ventures',
   'Direct Site Visits',
 ];
 
@@ -20,17 +20,12 @@ export default function HeroSection() {
           </div>
 
           <h1 id="home-hero-heading" className="hero-section__title">
-            Where Land
-            <br />
-            <em className="heading-italic-gold">Legacy</em>
-            <br />
-            Begins
+            Where land legacy begins
           </h1>
 
           <p className="hero-section__lead">
-            Residential open plots across Luxettipet, Mandamarri, and our 24-acre
-            development in Bhimaram — surveyed for clear boundaries and direct
-            on-site inspection.
+            Residential open plots across Suvignya Enclave, Maruthi Township, and our 24-acre
+            Vihanga (Bhimaram) development. Explore the available project layouts.
           </p>
 
           <ul className="hero-section__badges" aria-label="Key project highlights">

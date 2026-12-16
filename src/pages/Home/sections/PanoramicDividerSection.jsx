@@ -15,6 +15,7 @@ export default function PanoramicDividerSection() {
         <Link to="/contact" className="btn btn--primary">
           SCHEDULE SITE VISIT
         </Link>
+        <small className="site-photo-note">Illustration from the Vihanga brochure</small>
       </div>
     </section>
   );

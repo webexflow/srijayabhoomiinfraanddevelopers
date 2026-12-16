@@ -1,31 +1,31 @@
 const features = [
   {
     icon: 'straighten',
-    title: 'Clear Plot Demarcation',
+    title: 'Numbered Plot Layouts',
     description:
-      'Physical survey stones and marked plot boundaries ready for on-site verification.',
+      'Review the numbered plots and boundaries shown on the venture plans.',
   },
   {
     icon: 'add_road',
-    title: 'Internal Paved Roads',
+    title: 'Roads and Open Space',
     description:
-      'Wide internal roads connecting every residential plot to the main approach corridor.',
+      'The Suvignya Enclave and Maruthi Township plans identify road areas and open space.',
   },
   {
     icon: 'villa',
     title: 'Planned Resort & Cottages',
     description:
-      "Bhimaram's 24-acre master plan includes a planned resort and planned cottage enclave.",
+      "Vihanga (Bhimaram)'s 24-acre master plan includes a planned resort and planned cottage enclave.",
   },
   {
     icon: 'grid_view',
-    title: '250 Sq Yd Cottage Plots',
+    title: 'Vihanga Cottage Plots',
     description:
       'Standardized 250 sq yd residential plots designed for comfortable family living.',
   },
   {
     icon: 'map',
-    title: 'Approved Layout Review',
+    title: 'Layout Plan Review',
     description:
       'Inspect master layout plans and boundary measurements directly with our team.',
   },
@@ -33,7 +33,7 @@ const features = [
     icon: 'directions_walk',
     title: 'Guided Site Visits',
     description:
-      'Walk Luxettipet, Mandamarri, or Bhimaram in person before making any commitment.',
+      'Walk Suvignya Enclave, Maruthi Township, or Vihanga (Bhimaram) in person before making any commitment.',
   },
 ];
 
@@ -45,14 +45,13 @@ export default function InfrastructureSection() {
     >
       <div className="container">
         <div className="home-infra__header">
-          <p className="eyebrow">SURVEYED INFRASTRUCTURE</p>
+          <p className="eyebrow">VENTURE DETAILS</p>
           <h2 id="home-infra-heading" className="heading-display home-infra__title">
             Every Detail Planned for{' '}
             <em className="heading-italic-gold">Lasting Value</em>
           </h2>
           <p className="home-infra__subtitle">
-            Grounded in physical site demarcation, internal road access, and
-            transparent documentation across every Mancherial venture.
+            Explore the layouts, plot areas, and project details for each venture.
           </p>
         </div>
 

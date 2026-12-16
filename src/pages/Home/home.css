@@ -6,7 +6,7 @@
     rgba(3, 10, 19, 0.94) 0%,
     rgba(3, 10, 19, 0.75) 55%,
     rgba(3, 10, 19, 0.25) 100%
-  ), url("../../assets/images/placeholders/bhimaram.jpg") center / cover var(--bg-obsidian);
+  ), url("../../assets/images/bhimaram/brochure-overview.jpg") center / cover var(--bg-obsidian);
   border-bottom: 1px solid var(--border-gold-20);
   min-height: 680px;
   display: flex;
@@ -64,7 +64,9 @@
 
 .hero-section__title {
   font-family: var(--font-serif);
-  font-size: clamp(46px, 6vw, 78px);
+  max-inline-size: 12ch;
+  font-size: clamp(3.25rem, 7vw, 6.25rem);
+  text-wrap: balance;
   font-weight: 400;
   line-height: 1.03;
   letter-spacing: -1px;
@@ -228,7 +230,7 @@
 
 .home-ventures__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
 }
 
@@ -252,6 +254,31 @@
   aspect-ratio: 4 / 3;
   width: 100%;
   overflow: hidden;
+}
+
+.venture-card--featured {
+  grid-column: 1 / -1;
+}
+
+.venture-card--featured .venture-card__media {
+  aspect-ratio: 235 / 107;
+}
+
+.venture-card--featured .venture-card__title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.05;
+}
+
+@media (min-width: 768px) {
+  .venture-card--featured .venture-card__body {
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 32px;
+  }
+
+  .venture-card--featured .venture-card__desc {
+    max-inline-size: 55ch;
+  }
 }
 
 .venture-card__overlay {
@@ -367,7 +394,7 @@
   overflow: hidden;
   background-color: var(--bg-obsidian);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 96px 0;
+  padding: clamp(100px, 16vw, 220px) 0;
   text-align: center;
 }
 
@@ -381,7 +408,7 @@
     rgba(3, 10, 19, 0.85) 0%,
     rgba(15, 32, 54, 0.55) 50%,
     rgba(3, 10, 19, 0.85) 100%
-  ), url("../../assets/images/placeholders/garden.jpg") center / cover var(--bg-obsidian);
+  ), url("../../assets/images/bhimaram/brochure-overview.jpg") center / cover var(--bg-obsidian);
 }
 
 @supports (animation-timeline: view()) {
@@ -635,4 +662,9 @@
   .home-enquiry__card {
     padding: 24px;
   }
+}
+
+.venture-card__plan {
+  object-fit: contain;
+  background-color: #fff;
 }

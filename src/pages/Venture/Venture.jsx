@@ -61,8 +61,8 @@ export default function Venture() {
               Our Ventures
             </h1>
             <p className="ventures-hero__lead">
-              Three plotted land developments across Luxettipet, Mandamarri, and
-              Bhimaram. Select a venture to see its site details and layout plans.
+              Three plotted land developments across Suvignya Enclave, Maruthi Township, and
+              Vihanga (Bhimaram). Select a venture to see its site details and layout plans.
             </p>
           </div>
 

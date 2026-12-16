@@ -5,12 +5,12 @@ const faqs = [
   {
     question: "Where are Sri Jayabhoomi's ventures located?",
     answer:
-      'We have three residential open-plot ventures in the Mancherial area: Luxettipet, Mandamarri, and our 24-acre development in Bhimaram.',
+      'We have three residential open-plot ventures in the Mancherial area: Suvignya Enclave, Maruthi Township, and our 24-acre Vihanga (Bhimaram) development.',
   },
   {
-    question: 'What is planned at the 24-acre Bhimaram venture?',
+    question: 'What is planned at the 24-acre Vihanga (Bhimaram) venture?',
     answer:
-      'The 24-acre Bhimaram development allocates 16 acres for residential open plots, 4 acres for a planned resort, and 4 acres for planned cottages on 250 sq yd plots.',
+      'The 24-acre Vihanga (Bhimaram) development allocates 16 acres for residential open plots, 4 acres for a planned resort, and 4 acres for planned cottages on 250 sq yd plots.',
   },
   {
     question: 'Can I inspect the layout plans and plot boundaries on site?',
@@ -20,7 +20,7 @@ const faqs = [
   {
     question: 'How do I book a guided site visit?',
     answer:
-      'Use our Contact page to select your preferred venture and submit a site visit enquiry, or reach our Mancherial sales office directly once contact details are published.',
+      'Call or WhatsApp our Mancherial sales office to arrange a visit to your preferred venture. You can find both links on the Contact page.',
   },
 ];
 

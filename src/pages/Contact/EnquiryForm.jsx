@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import chevronDown from '../../assets/brand/chevron-down.svg';
 import { getVentureBySlug, ventures } from '../Venture/ventures';
 
-const SITE_VISIT = 'site-visit';
+import { normalizeOfficeEnquiryMobile, sendEnquiryToGoogle, SITE_VISIT } from '../../config/enquiryForm';
 const enquiryReasons = [
   { value: SITE_VISIT, label: 'Book a site visit' },
   { value: 'pricing', label: 'Get pricing and availability' },
@@ -23,7 +23,14 @@ export default function EnquiryForm() {
   const [enquiryReason, setEnquiryReason] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState({});
-  const [unavailableNotice, setUnavailableNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionNotice, setSubmissionNotice] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const confirmationHeading = useRef(null);
+
+  useEffect(() => {
+    if (submitted) confirmationHeading.current?.focus();
+  }, [submitted]);
 
   useEffect(() => {
     setSelectedVenture(getVentureBySlug(queryVenture)?.slug ?? 'unsure');
@@ -35,7 +42,7 @@ export default function EnquiryForm() {
       nextErrors.fullName = 'Please enter your full name.';
     }
 
-    const digitsOnly = mobileNumber.replace(/\D/g, '');
+    const digitsOnly = normalizeOfficeEnquiryMobile(mobileNumber);
     if (digitsOnly.length !== 10) {
       nextErrors.mobileNumber = 'Please enter a valid 10-digit mobile number.';
     }
@@ -47,15 +54,15 @@ export default function EnquiryForm() {
     return nextErrors;
   }
 
-  // Single entry point for the future Google Forms -> Google Sheets integration.
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (submitting) return;
 
     const validationErrors = validate();
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
-      setUnavailableNotice('');
+      setSubmissionNotice('');
       const firstInvalidId = validationErrors.fullName
         ? 'enquiry-full-name'
         : validationErrors.mobileNumber
@@ -65,10 +72,43 @@ export default function EnquiryForm() {
       return;
     }
 
-    // Integration deferred: do not transmit or store any form data.
-    // Preserve all field values and inform the visitor clearly.
-    setUnavailableNotice(
-      'Online enquiries are not available yet. Your details have not been transmitted or stored — please contact our Sales Office directly once contact details are published.'
+    const visitDate = new FormData(event.currentTarget).get('preferredVisitDate') ?? '';
+    setSubmitting(true);
+    setSubmissionNotice('');
+    try {
+      await sendEnquiryToGoogle({
+        name: fullName,
+        mobile: mobileNumber,
+        venture: selectedVenture,
+        reason: enquiryReason,
+        notes: message,
+        visitDate,
+      });
+      setSubmitted(true);
+    } catch {
+      setSubmissionNotice('We couldn’t confirm your submission. Please call or WhatsApp the sales office.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (submitted) {
+    return (
+      <section
+        className="enquiry-confirmation"
+        aria-labelledby="enquiry-confirmation-heading"
+      >
+        <span className="enquiry-confirmation__icon material-icon" aria-hidden="true">check</span>
+        <h2
+          id="enquiry-confirmation-heading"
+          className="heading-display enquiry-confirmation__title"
+          ref={confirmationHeading}
+          tabIndex={-1}
+        >
+          Thank you for your enquiry
+        </h2>
+        <p>Your enquiry has been submitted. Our sales team will contact you within a short time.</p>
+      </section>
     );
   }
 
@@ -226,14 +266,14 @@ export default function EnquiryForm() {
         </div>
       )}
 
-      <div className="form-field">
+      <div className="form-field enquiry-form__wide">
         <label htmlFor="enquiry-message" className="form-field__label">
           Additional Notes (optional)
         </label>
         <textarea
           id="enquiry-message"
           name="message"
-          rows={4}
+          rows={2}
           placeholder="Plot size, preferred facing, or other questions"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
@@ -241,15 +281,15 @@ export default function EnquiryForm() {
         />
       </div>
 
-      {unavailableNotice && (
-        <div role="status" className="enquiry-form__notice">
-          {unavailableNotice}
+      {submissionNotice && (
+        <div role="status" className="enquiry-form__notice enquiry-form__wide">
+          {submissionNotice}
         </div>
       )}
 
-      <div>
-        <button type="submit" className="btn btn--primary">
-          Send Enquiry
+      <div className="enquiry-form__wide">
+        <button type="submit" disabled={submitting} className="btn btn--primary">
+          {submitting ? 'Sending…' : 'Send Enquiry'}
         </button>
       </div>
     </form>
