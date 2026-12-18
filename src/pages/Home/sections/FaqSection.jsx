@@ -5,12 +5,12 @@ const faqs = [
   {
     question: "Where are Sri Jayabhoomi's ventures located?",
     answer:
-      'We have three residential open-plot ventures in the Mancherial area: Suvignya Enclave, Maruthi Township, and our 24-acre Vihanga (Bhimaram) development.',
+      'We have three residential open-plot ventures in the Mancherial area: our 24-acre Vihanga development, Maruthi Township, and Suvignya Enclave.',
   },
   {
-    question: 'What is planned at the 24-acre Vihanga (Bhimaram) venture?',
+    question: 'What is planned at the 24-acre Vihanga venture?',
     answer:
-      'The 24-acre Vihanga (Bhimaram) development allocates 16 acres for residential open plots, 4 acres for a planned resort, and 4 acres for planned cottages on 250 sq yd plots.',
+      'The 24-acre Vihanga development allocates 16 acres for residential open plots, 4 acres for a planned resort, and 4 acres for planned cottages on 250 sq yd plots.',
   },
   {
     question: 'Can I inspect the layout plans and plot boundaries on site?',

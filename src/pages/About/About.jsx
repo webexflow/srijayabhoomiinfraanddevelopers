@@ -9,7 +9,7 @@ const buyerSteps = [
   {
     title: 'Explore a Venture',
     description:
-      'Compare Suvignya Enclave, Maruthi Township, and Vihanga (Bhimaram) to understand location access and plot options.',
+      'Compare Vihanga, Maruthi Township, and Suvignya Enclave to understand location access and plot options.',
   },
   {
     title: 'Review the Layout',
@@ -34,8 +34,8 @@ export default function About() {
               Land development built around site clarity across Mancherial.
             </h1>
             <p className="about-hero__lead">
-              Developing residential open plots in Suvignya Enclave, Maruthi Township, and a
-              24-acre Vihanga (Bhimaram) plotted community.
+              Developing residential open plots in the 24-acre Vihanga plotted
+              community, Maruthi Township, and Suvignya Enclave.
             </p>
           </div>
 
@@ -66,10 +66,10 @@ export default function About() {
             <div className="about-story__body-col">
               <p className="about-story__p">
                 Sri Jayabhoomi Infra Developers focuses on plotted residential
-                layouts across Suvignya Enclave, Maruthi Township, and Vihanga (Bhimaram). The venture pages show the available layout plans and project details.
+                layouts across Vihanga, Maruthi Township, and Suvignya Enclave. The venture pages show the available layout plans and project details.
               </p>
               <p className="about-story__p">
-                Our 24-acre Vihanga (Bhimaram) development allocates 16 acres for open
+                Our 24-acre Vihanga development allocates 16 acres for open
                 plots alongside 4 acres for a planned resort and 4 acres for
                 planned cottages on 250 sq yd plots.
               </p>

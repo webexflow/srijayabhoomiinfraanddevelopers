@@ -3,9 +3,9 @@ import arrowDark from '../../../assets/brand/arrow-dark.svg';
 import { siteConfig } from '../../../config/site';
 
 const heroBadges = [
-  '24 Acres · Vihanga (Bhimaram)',
-  '250 Sq Yd · Vihanga (Bhimaram)',
-  '3 Ventures',
+  'VIHANGA',
+  'MARUTHI TOWNSHIP',
+  'SUVIGNYA ENCLAVE',
   'Direct Site Visits',
 ];
 
@@ -24,8 +24,8 @@ export default function HeroSection() {
           </h1>
 
           <p className="hero-section__lead">
-            Residential open plots across Suvignya Enclave, Maruthi Township, and our 24-acre
-            Vihanga (Bhimaram) development. Explore the available project layouts.
+            A place for your dreams to take root. Discover the possibilities of
+            land ownership and take the first step towards a future of your own.
           </p>
 
           <ul className="hero-section__badges" aria-label="Key project highlights">

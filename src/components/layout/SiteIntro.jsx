@@ -1,4 +1,4 @@
-import brandLogo from '../../assets/brand/sri-jaya-bhoomi-logo-wide.png';
+import brandLogo from '../../assets/brand/sri-jaya-bhoomi-original.jpeg';
 import './site-intro.css';
 
 export default function SiteIntro() {

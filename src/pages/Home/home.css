@@ -131,6 +131,7 @@
   font-size: 18px;
   font-weight: 500;
   line-height: 26px;
+  text-transform: uppercase;
   color: var(--white);
 }
 

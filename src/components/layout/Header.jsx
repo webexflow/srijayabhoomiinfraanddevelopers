@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import brandLogo from '../../assets/brand/sri-jaya-bhoomi-logo-wide.png';
+import brandLogo from '../../assets/brand/sri-jaya-bhoomi-original.jpeg';
 import { siteConfig } from '../../config/site';
 
 export default function Header() {

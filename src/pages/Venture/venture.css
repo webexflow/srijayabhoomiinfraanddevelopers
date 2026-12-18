@@ -192,7 +192,7 @@
 
 .bhimaram-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -755,12 +755,37 @@
   align-items: center;
   gap: clamp(20px, 4vw, 52px);
   padding: clamp(22px, 4vw, 48px);
-  background: #f6f0e4;
-  color: var(--bg-obsidian);
+  background: #0e2035;
+  color: #fff;
   border-block: 1px solid var(--gold);
 }
 
+.venture-layout__signatures {
+  margin: 20px 0 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: #fff;
+  color: #182536;
+  border: 1px solid #d5c49d;
+}
+
+.venture-layout__signatures figcaption {
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.venture-layout__signatures svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.venture-layout__signatures p {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+}
+
 .venture-section__logo {
+  filter: brightness(0) invert(1);
   display: block;
   width: clamp(108px, 14vw, 176px);
   height: 110px;
@@ -773,7 +798,7 @@
 }
 
 .venture-section__header .eyebrow {
-  color: #755622;
+  color: var(--gold);
 }
 
 .venture-section__header .btn {

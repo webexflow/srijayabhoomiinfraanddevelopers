@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import brandLogo from '../../assets/brand/sri-jaya-bhoomi-logo-wide.png';
+import brandLogo from '../../assets/brand/sri-jaya-bhoomi-original.jpeg';
 import instagramIcon from '../../assets/brand/instagram.svg';
 import facebookIcon from '../../assets/brand/facebook.svg';
 import { siteConfig } from '../../config/site';

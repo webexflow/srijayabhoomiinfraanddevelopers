@@ -27,7 +27,7 @@ export default function Contact() {
                   Speak to Our Team
                 </h1>
                 <p className="contact-info-col__lead">
-                  Ask about Suvignya Enclave, Maruthi Township, or Vihanga (Bhimaram), or arrange a
+                  Ask about Vihanga, Maruthi Township, or Suvignya Enclave, or arrange a
                   guided site visit.
                 </p>
               </div>

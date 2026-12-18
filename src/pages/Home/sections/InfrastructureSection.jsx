@@ -9,13 +9,13 @@ const features = [
     icon: 'add_road',
     title: 'Roads and Open Space',
     description:
-      'The Suvignya Enclave and Maruthi Township plans identify road areas and open space.',
+      'The Maruthi Township and Suvignya Enclave plans identify road areas and open space.',
   },
   {
     icon: 'villa',
     title: 'Planned Resort & Cottages',
     description:
-      "Vihanga (Bhimaram)'s 24-acre master plan includes a planned resort and planned cottage enclave.",
+      "Vihanga's 24-acre master plan includes a planned resort and planned cottage enclave.",
   },
   {
     icon: 'grid_view',
@@ -33,7 +33,7 @@ const features = [
     icon: 'directions_walk',
     title: 'Guided Site Visits',
     description:
-      'Walk Suvignya Enclave, Maruthi Township, or Vihanga (Bhimaram) in person before making any commitment.',
+      'Walk Vihanga, Maruthi Township, or Suvignya Enclave in person before making any commitment.',
   },
 ];
 

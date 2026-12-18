@@ -1,21 +1,22 @@
 import suvignyaLogo from '../../assets/brand/ventures/suvignya-enclave.png';
 import maruthiLogo from '../../assets/brand/ventures/maruthi-township.png';
 import vihangaLogo from '../../assets/brand/ventures/vihanga.png';
-import suvignyaPlan from '../../assets/images/venture-layouts/suvignya-vihanga-style-plan.png';
-import suvignyaSourcePlan from '../../assets/images/venture-layouts/suvignya-document-plan.jpg';
-import maruthiPlan from '../../assets/images/venture-layouts/maruthi-vihanga-style-plan.png';
+import suvignyaPlan from '../../assets/images/venture-layouts/suvignya-signed-presentation.svg';
+import suvignyaLayoutPdf from '../../assets/images/venture-layouts/Suvignya_enclave_doc.pdf';
+import maruthiPlan from '../../assets/images/venture-layouts/maruthi-signed-presentation.svg';
+import maruthiLayoutPdf from '../../assets/images/venture-layouts/Maruthi_township_doc.pdf';
 import bhimaramImage from '../../assets/images/bhimaram/main-gate.jpg';
 import layoutPreview from '../../assets/images/bhimaram/layout-preview.jpg';
 import layoutPdf from '../../assets/images/bhimaram/Vihanga_Layout.pdf';
 import brochureLocationMap from '../../assets/images/bhimaram/location-map.jpg';
 
-export const ventures = [
+const ventureDetails = [
   {
     slug: 'luxettipet',
-    name: 'Suvignya Enclave',
+    name: 'SUVIGNYA ENCLAVE',
     logo: suvignyaLogo,
-    cardTitle: 'Suvignya Enclave',
-    shortLabel: 'Suvignya Enclave — 63 plots',
+    cardTitle: 'SUVIGNYA ENCLAVE',
+    shortLabel: 'SUVIGNYA ENCLAVE — 63 plots',
     eyebrow: 'POTHEPALLE · LUXETTIPET MANDAL',
     cardBadge: 'DRAFT TECHNICAL LAYOUT',
     cardDescription: '63 plots across 19,455.59 sq yd in the draft technical layout.',
@@ -37,16 +38,16 @@ export const ventures = [
       title: 'Suvignya Enclave Draft Layout',
       subtitle: 'Draft Technical Layout Pattern No. 07/2026/WRO/W.',
       image: suvignyaPlan,
-      sourceImage: suvignyaSourcePlan,
-      enhanced: true,
+      pdf: suvignyaLayoutPdf,
+      enhanced: false,
     },
   },
   {
     slug: 'mandamarri',
-    name: 'Maruthi Township',
+    name: 'MARUTHI TOWNSHIP',
     logo: maruthiLogo,
-    cardTitle: 'Maruthi Township',
-    shortLabel: 'Maruthi Township — 109 plots',
+    cardTitle: 'MARUTHI TOWNSHIP',
+    shortLabel: 'MARUTHI TOWNSHIP — 109 plots',
     eyebrow: 'LAXMIPUR · LUXETTIPET MANDAL',
     cardBadge: 'FINAL TECHNICAL LAYOUT',
     cardDescription: '109 residential plots across 36,658.16 sq yd in the final technical layout.',
@@ -68,16 +69,17 @@ export const ventures = [
       title: 'Maruthi Township Final Layout',
       subtitle: 'Final Technical Layout Pattern No. 249/2023/W.',
       image: maruthiPlan,
-      enhanced: true,
+      pdf: maruthiLayoutPdf,
+      enhanced: false,
     },
   },
   {
     slug: 'bhimaram',
-    name: 'Vihanga (Bhimaram)',
+    name: 'VIHANGA',
     logo: vihangaLogo,
-    cardTitle: 'Vihanga (Bhimaram) · 24 acres',
-    shortLabel: 'Vihanga (Bhimaram) — 24 acres',
-    eyebrow: 'VIHANGA (BHIMARAM) · 24-ACRE PLOTTED COMMUNITY',
+    cardTitle: 'VIHANGA',
+    shortLabel: 'VIHANGA — 24 acres',
+    eyebrow: 'VIHANGA · 24-ACRE PLOTTED COMMUNITY',
     cardBadge: '24 ACRES · 250 SQ YD PLOTS',
     cardDescription:
       'Open plots with a planned resort and planned cottages on 250 sq yd plots.',
@@ -85,12 +87,13 @@ export const ventures = [
       'A 24-acre development combining residential open plots with dedicated parcels for a planned resort and planned cottages.',
     isFlagship: true,
     acreageBreakdown: [
-      { value: '4 acres', label: 'Planned resort' },
-      { value: '4 acres', label: 'Planned cottages on 250 sq yd plots' },
-      { value: '16 acres', label: 'Open plots' },
+      { value: '2 acres', label: 'Planned Resort' },
+      { value: '3 acres', label: 'Planned Cottages' },
+      { value: '2 acres', label: 'Planned Park' },
+      { value: '318', label: 'Open plots' },
     ],
     masterPlan: {
-      title: 'Vihanga (Bhimaram) Master Plan',
+      title: 'Vihanga Master Plan',
       subtitle:
         'Read plot boundaries, road labels, legend, and plot numbers across all 24 acres.',
       image: layoutPreview,
@@ -106,6 +109,10 @@ export const ventures = [
     image: bhimaramImage,
   },
 ];
+
+export const ventures = ['bhimaram', 'mandamarri', 'luxettipet'].map(
+  (slug) => ventureDetails.find((venture) => venture.slug === slug),
+);
 
 export function getVentureBySlug(slug) {
   if (!slug) return null;

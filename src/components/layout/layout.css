@@ -41,6 +41,12 @@
   padding: 0;
 }
 
+.site-header .brand-plaque__img {
+  width: 230px;
+  height: 64px;
+  object-fit: fill;
+}
+
 .brand-plaque__img--footer {
   width: 210px;
   height: auto;
@@ -149,6 +155,11 @@
 }
 
 @media (max-width: 767px) {
+  .site-header .brand-plaque__img {
+    width: min(180px, 55vw);
+    height: 50px;
+  }
+
   .site-header__inner {
     height: var(--header-height-mobile);
     padding-inline: 16px;

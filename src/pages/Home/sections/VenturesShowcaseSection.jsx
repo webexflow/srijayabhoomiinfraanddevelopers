@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom';
 import arrowGold from '../../../assets/brand/arrow-gold.svg';
 import { ventures } from '../../Venture/ventures';
 
-const showcaseVentures = [...ventures.filter((venture) => venture.isFlagship),
-  ...ventures.filter((venture) => !venture.isFlagship)];
+const showcaseVentures = ventures;
 
 export default function VenturesShowcaseSection() {
   return (
